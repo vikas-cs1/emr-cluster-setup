@@ -1,0 +1,44 @@
+# Java Security Configuration for Trino
+# Enhanced security properties for production deployment
+
+# Network properties
+networkaddress.cache.ttl=30
+networkaddress.cache.negative.ttl=10
+
+# SSL/TLS Configuration
+jdk.tls.disabledAlgorithms=SSLv2Hello, SSLv3, TLSv1, TLSv1.1, RC4, DES, MD5withRSA, DH keySize < 1024, EC keySize < 224, 3DES_EDE_CBC, anon, NULL
+jdk.certpath.disabledAlgorithms=MD2, MD5, SHA1 jdkCA & usage TLSServer, RSA keySize < 1024, DSA keySize < 1024, EC keySize < 224
+jdk.tls.ephemeralDHKeySize=2048
+jdk.tls.rejectClientInitiatedRenegotiation=true
+jdk.tls.useExtendedMasterSecret=true
+
+# Certificate validation
+ocsp.enable=true
+com.sun.net.ssl.checkRevocation=true
+
+# Cryptography
+crypto.policy=unlimited
+jdk.security.caDistrustPolicies=SYMANTEC_TLS
+
+# Java serialization security
+jdk.serialFilter=!*
+
+# JCE providers (in order)
+security.provider.1=sun.security.provider.Sun
+security.provider.2=sun.security.rsa.SunRsaSign
+security.provider.3=sun.security.ec.SunEC
+security.provider.4=com.sun.net.ssl.internal.ssl.Provider
+security.provider.5=com.sun.crypto.provider.SunJCE
+security.provider.6=sun.security.jgss.SunProvider
+security.provider.7=com.sun.security.sasl.Provider
+security.provider.8=org.jcp.xml.dsig.internal.dom.XMLDSigRI
+security.provider.9=sun.security.smartcardio.SunPCSC
+security.provider.10=apple.security.AppleProvider
+
+# Secure random configuration
+securerandom.source=file:/dev/urandom
+securerandom.strongAlgorithms=NativePRNGBlocking:SUN,DRBG:SUN
+
+# Kerberos configuration
+sun.security.krb5.debug=false
+sun.security.krb5.disableReferrals=false

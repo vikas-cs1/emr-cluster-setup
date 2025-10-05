@@ -1,0 +1,165 @@
+{
+  "catalogs": [
+    {
+      "user": "admin",
+      "catalog": ".*",
+      "allow": "all"
+    },
+    {
+      "group": "data-engineers",
+      "catalog": "iceberg|glue_catalog|polaris",
+      "allow": "all"
+    },
+    {
+      "group": "data-analysts",
+      "catalog": "iceberg|glue_catalog|polaris|snowflake",
+      "allow": "read-only"
+    },
+    {
+      "group": "developers",
+      "catalog": "iceberg",
+      "allow": ["SELECT", "INSERT", "UPDATE", "CREATE", "DROP"]
+    },
+    {
+      "user": ".*",
+      "catalog": "system",
+      "allow": "read-only"
+    }
+  ],
+  "schemas": [
+    {
+      "user": "admin",
+      "catalog": ".*",
+      "schema": ".*",
+      "owner": true
+    },
+    {
+      "group": "data-engineers",
+      "catalog": "iceberg|glue_catalog|polaris",
+      "schema": ".*",
+      "owner": true
+    },
+    {
+      "group": "data-analysts",
+      "catalog": "iceberg|glue_catalog|polaris|snowflake",
+      "schema": ".*",
+      "owner": false
+    },
+    {
+      "group": "developers",
+      "catalog": "iceberg",
+      "schema": "dev|staging",
+      "owner": true
+    },
+    {
+      "group": "developers",
+      "catalog": "iceberg",
+      "schema": "prod",
+      "owner": false
+    }
+  ],
+  "tables": [
+    {
+      "user": "admin",
+      "catalog": ".*",
+      "schema": ".*",
+      "table": ".*",
+      "privileges": ["SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "ALTER", "GRANT", "OWNERSHIP"]
+    },
+    {
+      "group": "data-engineers",
+      "catalog": "iceberg|glue_catalog|polaris",
+      "schema": ".*",
+      "table": ".*",
+      "privileges": ["SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "ALTER"]
+    },
+    {
+      "group": "data-analysts",
+      "catalog": ".*",
+      "schema": ".*",
+      "table": ".*",
+      "privileges": ["SELECT"]
+    },
+    {
+      "group": "developers",
+      "catalog": "iceberg",
+      "schema": "dev|staging",
+      "table": ".*",
+      "privileges": ["SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "ALTER"]
+    },
+    {
+      "group": "developers",
+      "catalog": "iceberg",
+      "schema": "prod",
+      "table": ".*",
+      "privileges": ["SELECT"]
+    }
+  ],
+  "columns": [
+    {
+      "user": "admin",
+      "catalog": ".*",
+      "schema": ".*",
+      "table": ".*",
+      "column": ".*",
+      "allow": true
+    },
+    {
+      "group": "data-engineers|data-analysts|developers",
+      "catalog": ".*",
+      "schema": ".*",
+      "table": "customer_data",
+      "column": "ssn|credit_card|personal_id",
+      "allow": false
+    },
+    {
+      "group": "data-engineers|data-analysts|developers",
+      "catalog": ".*",
+      "schema": ".*",
+      "table": ".*",
+      "column": ".*",
+      "allow": true
+    }
+  ],
+  "sessionProperties": [
+    {
+      "user": "admin",
+      "property": ".*",
+      "allow": true
+    },
+    {
+      "group": "data-engineers",
+      "property": "query_max_run_time|query_max_cpu_time|join_distribution_type|join_reordering_strategy",
+      "allow": true
+    },
+    {
+      "user": ".*",
+      "property": "query_max_run_time",
+      "allow": false
+    }
+  ],
+  "systemInformation": [
+    {
+      "user": "admin",
+      "allow": "read"
+    },
+    {
+      "group": "data-engineers",
+      "allow": "read"
+    }
+  ],
+  "queries": [
+    {
+      "user": "admin",
+      "allow": ["execute", "view", "kill"]
+    },
+    {
+      "group": "data-engineers",
+      "allow": ["execute", "view", "kill"]
+    },
+    {
+      "group": "data-analysts|developers",
+      "allow": ["execute", "view"]
+    }
+  ]
+}
